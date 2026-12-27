@@ -1,0 +1,12 @@
+# Classify a trip's sector string into a client. First matching keyword wins.
+clients:
+  Shakti RMC: {keywords: ["SHAKTI RMC"]}
+  Eastern Infraprojects: {keywords: ["EASTERN INFRA"]}
+  Coastal Constructions: {keywords: ["COASTAL"]}
+  Nilgiri RMC: {keywords: ["NILGIRI"]}
+  Gajapati Traders: {keywords: ["GAJAPATI"]}
+  Pancham Infra: {keywords: ["PANCHAM"]}
+  Mayur Concrete: {keywords: ["MAYUR"]}
+  Sai Buildtech: {keywords: ["SAI BUILDTECH"]}
+  Uday RMC: {keywords: ["UDAY"]}
+  Koshala Infra: {keywords: ["KOSHALA"]}

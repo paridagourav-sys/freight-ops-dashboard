@@ -1,0 +1,8 @@
+
+fleet_utilization:        {target: 80, higher_is_better: true}
+on_time:                  {target: 90, higher_is_better: true}
+load_factor:              {target: 75, higher_is_better: true}
+sla_adherence:            {target: 90, higher_is_better: true}
+km_reduction:             {target: 8,  higher_is_better: true}
+fuel_cost_share:           {target: 35, higher_is_better: false}
+top_account_concentration: {target: 35, higher_is_better: false}

@@ -1,0 +1,54 @@
+
+regulations:
+  - title: E-way bill validity tightened for inter-state freight
+    body: Distance-per-day validity revised; longer hauls need re-validation.
+    date: 2026-06-10
+    impact: High
+    kpi: TAT
+  - title: Revised axle-load norms raise permissible GVW
+    body: Higher gross vehicle weight allowed on national permits.
+    date: 2026-06-08
+    impact: Medium
+    kpi: Fill rate
+  - title: BS-VI emission compliance audit window opens
+    body: Fleet operators to file emission compliance for Q2.
+    date: 2026-06-05
+    impact: Medium
+    kpi: Maintenance
+  - title: FASTag interoperability extended to parking & weighbridges
+    body: Reduced dwell at toll and weighbridge plazas expected.
+    date: 2026-06-03
+    impact: Low
+    kpi: Detention
+  - title: GST on freight - RCM clarification for transporters
+    body: Reverse-charge mechanism applicability clarified for GTA services.
+    date: 2026-05-30
+    impact: Medium
+    kpi: Cost-to-serve
+  - title: Driver working-hours rule enforcement steps up
+    body: Continuous-driving caps to be enforced via telematics.
+    date: 2026-05-28
+    impact: High
+    kpi: Labour/OT
+
+news:
+  - title: Diesel prices edge up across western corridor
+    source: Market Wire
+    date: 2026-06-11
+    impact: High
+    kpi: Fuel
+  - title: 3PL capacity tightens ahead of festive demand
+    source: Supply Chain Daily
+    date: 2026-06-09
+    impact: Medium
+    kpi: Cost/km
+  - title: Rail freight share rises on key long-haul lanes
+    source: Logistics Times
+    date: 2026-06-06
+    impact: Medium
+    kpi: Mode mix
+  - title: Port congestion eases at JNPT, dwell down 12%
+    source: Trade Bulletin
+    date: 2026-06-02
+    impact: Low
+    kpi: Detention

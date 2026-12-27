@@ -1,0 +1,112 @@
+
+- id: 1
+  name: Vehicle routing (VRP)
+  engine_key: vrp
+  input: orders, fleet, depot, road distance matrix
+  math: Minimize Σ(cost_per_km · distance + fixed_cost) s.t. capacity, time windows
+  algorithms: OR-Tools CP-SAT / Clarke-Wright savings / metaheuristics (LNS, tabu)
+  kpis: [Cost/km, TAT, On-time %, Empty miles]
+
+- id: 2
+  name: Capacitated VRP with time windows (CVRPTW)
+  engine_key: vrp
+  input: orders + ready/due times, service time, fleet
+  math: VRP + time-window & capacity constraints
+  algorithms: OR-Tools routing solver, column generation
+  kpis: [OTIF, TAT, Fill rate]
+
+- id: 3
+  name: Load / bin packing & consolidation
+  engine_key: packing
+  input: orders (weight, volume), vehicle capacity
+  math: Maximize utilization = Σload / capacity; minimize vehicles
+  algorithms: First-Fit-Decreasing, 3D bin-packing heuristics, MILP
+  kpis: [Fill rate %, Cost/order, "# vehicles"]
+
+- id: 4
+  name: Empty-miles / backhaul optimization
+  engine_key: backhaul
+  input: routes_actual, return-leg demand
+  math: Minimize deadhead km; match outbound → backhaul
+  algorithms: Min-cost flow / bipartite matching (Hungarian)
+  kpis: [Empty-miles %, Cost/tonne-km]
+
+- id: 5
+  name: Network / depot location
+  engine_key: network
+  input: network, demand by geography, fixed costs
+  math: "Facility-location: min Σ(fixed + transport), select depots"
+  algorithms: MILP (p-median / facility location), k-means seeding
+  kpis: [Cost-to-serve, Fixed-cost coverage]
+
+- id: 6
+  name: Fleet mix / fleet sizing
+  engine_key: null
+  input: demand profile, vehicle types & costs
+  math: Min fleet cost meeting demand percentile
+  algorithms: LP/MILP, simulation
+  kpis: [CapEx/lease cost, Utilization]
+
+- id: 7
+  name: Carrier / mode selection
+  engine_key: null
+  input: lane rates, transit times, volumes
+  math: Min cost s.t. service-level constraints (rail vs road vs air)
+  algorithms: MILP assignment, shortest-path on multimodal graph
+  kpis: [Cost/lane, TAT, CO₂]
+
+- id: 8
+  name: Demand & ETA forecasting
+  engine_key: null
+  input: historical orders, seasonality, fuel_prices
+  math: Time-series forecast ŷ = f(trend, season, exog)
+  algorithms: Prophet / SARIMAX / gradient-boosting (XGBoost/LightGBM)
+  kpis: [Forecast accuracy (MAPE), Planning TAT]
+
+- id: 9
+  name: Dynamic ETA prediction
+  engine_key: null
+  input: live GPS, traffic, route
+  math: Regression on remaining-time features
+  algorithms: GBM / simple ML + Kalman smoothing
+  kpis: [ETA accuracy, At-risk flag lead time]
+
+- id: 10
+  name: Detention / dwell reduction
+  engine_key: detention
+  input: dock times, routes_actual
+  math: Identify & minimize dwell; slot scheduling
+  algorithms: Queue model + scheduling heuristic
+  kpis: [Detention ₹, TAT]
+
+- id: 11
+  name: Inventory-transport trade-off
+  engine_key: null
+  input: demand, holding cost, transport cost
+  math: Min total (holding + transport); EOQ-style
+  algorithms: MILP / dynamic programming
+  kpis: [Cost-to-serve, Working capital]
+
+- id: 12
+  name: Fuel optimization
+  engine_key: fuel
+  input: fuel_prices, routes, efficiency
+  math: Min fuel = Σ(km / efficiency · price); route + speed
+  algorithms: Routing + price-aware refuel optimization
+  kpis: [Fuel ₹/km, Total fuel]
+
+- id: 13
+  name: Driver overtime / shift scheduling
+  engine_key: overtime
+  input: routes_actual (km, stops), shift limit, driver rate
+  math: "Min Σ max(0, route_duration − shift_limit) × OT_premium"
+  algorithms: Shift-constraint CP / scheduling heuristic
+  kpis: [Labour/OT cost, Shift adherence %, On-time %]
+
+- id: 14
+  name: Predictive maintenance scheduling
+  engine_key: maintenance_pred
+  input: fleet (utilisation km), routes_actual, breakdown cost model
+  math: "Min E[breakdown cost] = P(fail | km) × cost_per_event; P reduced by servicing"
+  algorithms: Weibull degradation model + k-means fault-cluster detection
+  kpis: [Maintenance ₹, Breakdown incidents, Fleet uptime %]
