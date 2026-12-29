@@ -41,4 +41,6 @@ python -m data.generator
 - There is no freight rate card, so the dashboard shows cost and not margin.
 - On this data two of the models, load packing and return loads, find no saving.
 
-Road shapes on the maps come from OpenStreetMap contributors, via OSRM.
+## Licence
+
+The code is under the [MIT licence](LICENSE). The road shapes on the maps (`route_geometries.json`) come from OpenStreetMap contributors, via OSRM, and stay under the [Open Database Licence](https://www.openstreetmap.org/copyright).
